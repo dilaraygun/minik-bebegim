@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Minik Bebeğim</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  min-height:100vh;
+  background:url("arkaplan.jpg") no-repeat center/cover;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  overflow-y:auto;
+  font-family:'Poppins', sans-serif;
+  color:#fff;
+  padding:30px 0;
+}
+.overlay{
+  background:rgba(0,0,0,0.6);
+  padding:40px 30px;
+  border-radius:20px;
+  max-width:900px;
+  width:90%;
+  text-align:center;
+}
+h1{
+  font-family:'Great Vibes', cursive;
+  font-size:64px;
+  margin-bottom:10px;
+}
+.dedication{
+  font-size:18px;
+  margin-bottom:25px;
+  font-style:italic;
+}
+.box{
+  background:rgba(255,255,255,0.15);
+  border-radius:15px;
+  padding:16px 22px;
+  margin:12px 0;
+  opacity:0;
+}
+.signature{
+  margin-top:18px;
+  font-family:'Great Vibes', cursive;
+  font-size:30px;
+}
+
+/* Galeri */
+.gallery{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:30px 0;
+}
+.gallery img{
+  width:130px;
+  height:180px;
+  object-fit:cover;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.3s;
+}
+.gallery img:hover{transform:scale(1.05);}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.8);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+.lightbox img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:15px;
+}
+
+/* Butonlar */
+#loveBtn,#musicBtn,#shareBtn{
+  margin:10px 6px;
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:#fff;
+  font-size:15px;
+  cursor:pointer;
+}
+#loveBtn:hover,#musicBtn:hover,#shareBtn:hover{background:#ff1f4c}
+
+#counter{margin-top:18px;font-weight:600;}
+
+.hearts{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  overflow:hidden;
+}
+.heart{
+  position:absolute;
+  color:#ff4d6d;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  from{transform:translateY(-10vh);opacity:1}
+  to{transform:translateY(110vh);opacity:0}
+}
+
+.secret{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  font-size:28px;
+  cursor:pointer;
+  z-index:1001;
+}
+.footer-quote{
+  margin-top:25px;
+  font-size:14px;
+  opacity:.85;
+}
+</style>
+</head>
+
+<body>
+<div class="hearts" id="hearts"></div>
+
+<div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+  <img id="lightboxImg">
+</div>
+
+<div class="secret" id="secret">💌</div>
+
+<div class="overlay">
+  <h1>Minik Bebeğim</h1>
+  <div class="dedication">Kalbimin sahibine Ege Ahmetoğlu</div>
+
+  <div class="box type">Minik bebeğim. Bu satırları yazarken kalbim her zamankinden daha hızlı atıyor. Çünkü sana söylemek istediğim o kadar çok şey var ki, kelimeler bazen yetmiyor.</div>
+  <div class="box type">Eğer seni üzdüysem, kalbinde en ufak bir kırgınlık bıraktıysam, bil ki bunun için gerçekten çok ama çok üzgünüm. Seni üzmek isteyecek en son insan benim.</div>
+  <div class="box type">Hayatıma girdiğin günden beri her şey değişti. Gülüşüm değişti, hayallerim değişti, geleceğe bakışım değişti. Çünkü artık her hayalin içinde sen varsın.</div>
+  <div class="box type">Sen benim sadece sevgilim değilsin… Sen benim en yakın arkadaşım, sırdaşım, huzurum, güvenim oldun. Yorulduğumda yaslandığım omuz, korktuğumda tuttuğum elsin.</div>
+  <div class="box type">Bazen kelimelerim yetmiyor sana olan sevgimi anlatmaya. Ama bil ki kalbimde sana ait kocaman bir dünya var ve o dünya sadece seninle güzel.</div>
+  <div class="box type">Gülüşün benim en güvenli yerim. Sesini duyduğumda içimdeki bütün fırtınalar diniyor. Sen bana bu hayatın en güzel mucizesisin.</div>
+  <div class="box type">Ne yaşarsak yaşayalım, ne kadar zorlanırsak zorlanalım, ben seni seçmekten asla vazgeçmeyeceğim. Çünkü benim doğru yolum sensin.</div>
+  <div class="box type">Seninle bir gelecek hayal ediyorum. Aynı evde uyanmayı, birlikte kahvaltı yapmayı,bir ailemizin olmasını. Kısacası hayatı seninle yaşamayı istiyorum.</div>
+  <div class="box type">Bazen sadece yanımda olman bile yetiyor. Konuşmasak bile elimi tutman, burada olduğunu hissettirmem bana dünyanın en güzel duygusu.</div>
+  <div class="box type">Seni her halinle seviyorum. Güldüğünde, kızdığında, yorulduğunda, sustuğunda… Çünkü sen, her halinle benim sevgilimsin.</div>
+  <div class="box type">Eğer bir gün kendini yalnız hissedersen, aç bu sayfayı ve şunu hatırla: Bu dünyada seni her şeyden çok seven bir Dilara var.</div>
+  <div class="box type">Bugün de, yarın da, yıllar sonra da sana aynı cümleyi söylemek istiyorum: Seni çok ama çok seviyorum minik bebeğim.</div>
+  <div class="box type">Bu sayfa belki küçük bir sürpriz ama içindeki sevgi kocaman. Kalbimin en derin yerinden sana yazılmış bir mektup bu.</div>
+
+  <div class="box signature">– Seni her şeyden çok seven Dilara</div>
+
+  <div class="gallery">
+    <img src="foto1.jpg" onclick="openLightbox(this.src)">
+    <img src="foto2.jpg" onclick="openLightbox(this.src)">
+    <img src="foto3.jpg" onclick="openLightbox(this.src)">
+  </div>
+
+  <button id="loveBtn">Seni Seviyorum ❤</button>
+  <button id="musicBtn">Müziği Aç 🎵</button>
+  <button id="shareBtn">Linki Kopyala 🔗</button>
+
+  <div id="counter"></div>
+
+  <div class="footer-quote">
+    Bu sayfa, kalbimin sahibine yazılmış dijital bir mektuptur.
+  </div>
+</div>
+
+<audio id="bgMusic" src="muzik.mp3" loop></audio>
+
+<script>
+/* Kalpler */
+const heartsContainer=document.getElementById("hearts");
+function createHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(16+Math.random()*24)+"px";
+  h.style.animationDuration=(6+Math.random()*4)+"s";
+  heartsContainer.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+}
+setInterval(createHeart,500);
+document.getElementById("loveBtn").onclick=()=>{
+  for(let i=0;i<25;i++) createHeart();
+};
+
+/* Müzik */
+const music=document.getElementById("bgMusic");
+window.addEventListener("load",()=>{
+  music.play().catch(()=>{});
+});
+document.getElementById("musicBtn").onclick=()=>music.play();
+
+/* Sayaç */
+const startDate=new Date("2021-08-21");
+function updateCounter(){
+  const now=new Date();
+  let y=now.getFullYear()-startDate.getFullYear();
+  let m=now.getMonth()-startDate.getMonth();
+  let d=now.getDate()-startDate.getDate();
+  if(d<0){ m--; d+=30; }
+  if(m<0){ y--; m+=12; }
+  document.getElementById("counter").textContent=
+    `${y} yıl ${m} ay ${d} gündür birlikteyiz 💕`;
+}
+updateCounter();
+
+/* Paylaş */
+document.getElementById("shareBtn").onclick=()=>{
+  navigator.clipboard.writeText(location.href);
+  alert("Link kopyalandı 💖");
+};
+
+/* Gizli mesaj */
+document.getElementById("secret").onclick=()=>{
+  alert("Bu mesaj sadece sana… Kalbim sonsuza kadar senin 💕");
+};
+
+/* Lightbox */
+function openLightbox(src){
+  document.getElementById("lightboxImg").src=src;
+  document.getElementById("lightbox").style.display="flex";
+}
+
+/* Harf harf yazma */
+const boxes=document.querySelectorAll(".type");
+boxes.forEach((box,i)=>{
+  const text=box.textContent;
+  box.textContent="";
+  setTimeout(()=>{
+    box.style.opacity=1;
+    let j=0;
+    const t=setInterval(()=>{
+      box.textContent+=text[j];
+      j++;
+      if(j>=text.length) clearInterval(t);
+    },30);
+  }, i*700);
+});
+</script>
+
+</body>
+</html>
